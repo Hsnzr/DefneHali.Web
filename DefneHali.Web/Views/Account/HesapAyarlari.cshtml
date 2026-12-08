@@ -1,0 +1,76 @@
+﻿@model DefneHali.Web.Models.ApplicationUser
+@{
+    ViewBag.Title = "Hesap Ayarları";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="max-w-xl mx-auto space-y-5">
+
+    <div class="glass rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-500/15 dark:bg-sky-500/20 blur-3xl pointer-events-none"></div>
+        <div class="relative flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-sky-700 text-white shadow-glow">
+                <span class="material-symbols-outlined text-[22px]">manage_accounts</span>
+            </span>
+            <div>
+                <h1 class="font-display text-[20px] font-black tracking-tight">Hesap Ayarları</h1>
+                <p class="font-body text-[13px] text-[#5F6B66] dark:text-gray-400">Ad ve e-posta bilgilerinizi güncelleyin.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass rounded-2xl p-5 sm:p-6">
+
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Values.Any(v => v.Errors.Count > 0))
+        {
+            <div class="mb-4 rounded-xl border border-red-400/40 bg-red-50/70 dark:bg-red-900/20 p-3 flex items-start gap-2">
+                <span class="material-symbols-outlined text-[20px] text-red-600 dark:text-red-400 shrink-0">error</span>
+                <div class="font-body text-[13px] text-red-700 dark:text-red-300">
+                    @Html.ValidationSummary(true, "")
+                </div>
+            </div>
+        }
+
+        @using (Html.BeginForm("HesapAyarlari", "Account", FormMethod.Post, new { area = "Admin", @class = "space-y-4" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div>
+                <label for="adSoyad" class="block font-display text-[12px] font-extrabold uppercase tracking-wider text-[#111] dark:text-gray-200 mb-1.5">Ad Soyad</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">badge</span>
+                    <input type="text" id="adSoyad" name="adSoyad" value="@Model.AdSoyad" required
+                           class="w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 font-body text-[14px] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition"
+                           placeholder="Adınız Soyadınız" />
+                </div>
+            </div>
+
+            <div>
+                <label for="email" class="block font-display text-[12px] font-extrabold uppercase tracking-wider text-[#111] dark:text-gray-200 mb-1.5">E-posta</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">mail</span>
+                    <input type="email" id="email" name="email" value="@Model.Email" required
+                           class="w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 font-body text-[14px] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition"
+                           placeholder="ornek@defnehali.com.tr" />
+                </div>
+                <p class="font-body text-[12px] text-[#5F6B66] dark:text-gray-400 mt-1.5">
+                    <span class="material-symbols-outlined text-[14px] align-text-bottom">info</span>
+                    E-posta adresinizi değiştirdiğinizde giriş bilgileriniz de güncellenir.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-2 pt-2">
+                <a href="@Url.Action("Profil", "Account", new { area = "Admin" })"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 font-display text-[14px] font-bold hover:bg-black/5 dark:hover:bg-white/5 transition">
+                    Vazgeç
+                </a>
+                <button type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white font-display text-[14px] font-bold shadow-glow hover:shadow-lift active:scale-[.98] transition">
+                    <span class="material-symbols-outlined text-[18px]">save</span>
+                    Kaydet
+                </button>
+            </div>
+        }
+    </div>
+
+</div>

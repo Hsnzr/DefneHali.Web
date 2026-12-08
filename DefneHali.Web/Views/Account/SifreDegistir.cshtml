@@ -1,0 +1,94 @@
+﻿@model DefneHali.Web.Models.SifreDegistirViewModel
+@{
+    ViewBag.Title = "Şifre Değiştir";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="max-w-xl mx-auto space-y-5">
+
+    <div class="glass rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-brand-500/15 dark:bg-brand-500/20 blur-3xl pointer-events-none"></div>
+        <div class="relative flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-brand-grad text-white shadow-glow">
+                <span class="material-symbols-outlined text-[22px]">lock_reset</span>
+            </span>
+            <div>
+                <h1 class="font-display text-[20px] font-black tracking-tight">Şifre Değiştir</h1>
+                <p class="font-body text-[13px] text-[#5F6B66] dark:text-gray-400">Güvenliğiniz için güçlü bir şifre seçin.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass rounded-2xl p-5 sm:p-6">
+
+        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.Values.Any(v => v.Errors.Count > 0))
+        {
+            <div class="mb-4 rounded-xl border border-red-400/40 bg-red-50/70 dark:bg-red-900/20 p-3 flex items-start gap-2">
+                <span class="material-symbols-outlined text-[20px] text-red-600 dark:text-red-400 shrink-0">error</span>
+                <div class="font-body text-[13px] text-red-700 dark:text-red-300">
+                    @Html.ValidationSummary(true, "")
+                </div>
+            </div>
+        }
+
+        @using (Html.BeginForm("SifreDegistir", "Account", FormMethod.Post, new { area = "Admin", @class = "space-y-4" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div>
+                <label for="MevcutSifre" class="block font-display text-[12px] font-extrabold uppercase tracking-wider text-[#111] dark:text-gray-200 mb-1.5">Mevcut Şifre</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">lock</span>
+                    @Html.PasswordFor(m => m.MevcutSifre, new
+                    {
+                        @class = "w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 font-body text-[14px] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition",
+                        placeholder = "••••••••",
+                        autocomplete = "current-password"
+                    })
+                </div>
+                @Html.ValidationMessageFor(m => m.MevcutSifre, "", new { @class = "font-body text-[12px] text-red-600 dark:text-red-400 mt-1 block" })
+            </div>
+
+            <div>
+                <label for="YeniSifre" class="block font-display text-[12px] font-extrabold uppercase tracking-wider text-[#111] dark:text-gray-200 mb-1.5">Yeni Şifre</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">key</span>
+                    @Html.PasswordFor(m => m.YeniSifre, new
+                    {
+                        @class = "w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 font-body text-[14px] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition",
+                        placeholder = "En az 6 karakter",
+                        autocomplete = "new-password"
+                    })
+                </div>
+                @Html.ValidationMessageFor(m => m.YeniSifre, "", new { @class = "font-body text-[12px] text-red-600 dark:text-red-400 mt-1 block" })
+            </div>
+
+            <div>
+                <label for="YeniSifreTekrar" class="block font-display text-[12px] font-extrabold uppercase tracking-wider text-[#111] dark:text-gray-200 mb-1.5">Yeni Şifre (Tekrar)</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">key</span>
+                    @Html.PasswordFor(m => m.YeniSifreTekrar, new
+                    {
+                        @class = "w-full pl-10 pr-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white/70 dark:bg-white/5 font-body text-[14px] focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition",
+                        placeholder = "Yeni şifreyi tekrar girin",
+                        autocomplete = "new-password"
+                    })
+                </div>
+                @Html.ValidationMessageFor(m => m.YeniSifreTekrar, "", new { @class = "font-body text-[12px] text-red-600 dark:text-red-400 mt-1 block" })
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-end gap-2 pt-2">
+                <a href="@Url.Action("Profil", "Account", new { area = "Admin" })"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 font-display text-[14px] font-bold hover:bg-black/5 dark:hover:bg-white/5 transition">
+                    Vazgeç
+                </a>
+                <button type="submit"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-xl bg-brand-grad text-white font-display text-[14px] font-bold shadow-glow hover:shadow-lift active:scale-[.98] transition">
+                    <span class="material-symbols-outlined text-[18px]">check</span>
+                    Şifreyi Güncelle
+                </button>
+            </div>
+        }
+    </div>
+
+</div>

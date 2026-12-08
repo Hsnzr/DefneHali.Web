@@ -1,0 +1,141 @@
+﻿@model DefneHali.Web.Models.LoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş — Defne Halı Yönetim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <style>
+        .font-display {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .font-body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="font-body bg-[#F6F6F3] text-[#111111] antialiased min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md">
+
+        <!-- Logo / Başlık -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#00702B] text-white mb-4">
+                <span class="material-symbols-outlined text-[32px]">storefront</span>
+            </div>
+            <h1 class="font-display text-[28px] font-bold text-[#111111] leading-tight">Defne Halı</h1>
+            <p class="font-body text-[15px] text-[#5F6B66] mt-1">Yönetim Paneli Girişi</p>
+        </div>
+
+        <!-- Kart -->
+        <div class="bg-white border border-[#E3E7E4] rounded-xl shadow-sm p-8">
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { @class = "space-y-5" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.Hidden("ReturnUrl", (string)ViewBag.ReturnUrl)
+
+                <!-- Genel hata mesajları -->
+                if (!ViewData.ModelState.IsValid && ViewData.ModelState.Values.Any(v => v.Errors.Count > 0))
+                {
+                    <div class="bg-red-50 border border-red-200 rounded-lg p-3 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-[20px] text-red-600 shrink-0 mt-0.5">error</span>
+                        <div class="font-body text-[14px] text-red-700">
+                            @Html.ValidationSummary(true, "")
+                        </div>
+                    </div>
+                }
+
+                <!-- E-posta -->
+                <div>
+                    <label for="Email" class="block font-display text-[13px] font-bold uppercase tracking-wide text-[#111111] mb-1.5">
+                        E-posta
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">mail</span>
+                        @Html.TextBoxFor(m => m.Email, new
+                        {
+                            @class = "w-full pl-10 pr-4 py-3 rounded-lg border border-[#E3E7E4] bg-white font-body text-[15px] text-[#111111] placeholder-[#5F6B66] focus:outline-none focus:border-[#00702B] focus:ring-2 focus:ring-[#00702B]/20 transition",
+                            placeholder = "ornek@defnehali.com.tr",
+                            autocomplete = "email"
+                        })
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "font-body text-[13px] text-red-600 mt-1 block" })
+                </div>
+
+                <!-- Şifre -->
+                <div>
+                    <label for="Password" class="block font-display text-[13px] font-bold uppercase tracking-wide text-[#111111] mb-1.5">
+                        Şifre
+                    </label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#5F6B66]">lock</span>
+                        @Html.PasswordFor(m => m.Password, new
+                        {
+                            @class = "w-full pl-10 pr-12 py-3 rounded-lg border border-[#E3E7E4] bg-white font-body text-[15px] text-[#111111] placeholder-[#5F6B66] focus:outline-none focus:border-[#00702B] focus:ring-2 focus:ring-[#00702B]/20 transition",
+                            placeholder = "••••••••",
+                            autocomplete = "current-password",
+                            id = "Password"
+                        })
+                        <button type="button" onclick="toggleSifre()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#5F6B66] hover:text-[#00702B] transition" aria-label="Şifreyi göster/gizle">
+                            <span id="sifre-ikon" class="material-symbols-outlined text-[20px]">visibility</span>
+                        </button>
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "font-body text-[13px] text-red-600 mt-1 block" })
+                </div>
+
+                <!-- Beni hatırla -->
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        @Html.CheckBoxFor(m => m.RememberMe, new { @class = "w-4 h-4 rounded border-[#E3E7E4] text-[#00702B] focus:ring-[#00702B]" })
+                        <span class="font-body text-[14px] text-[#5F6B66]">Beni hatırla</span>
+                    </label>
+                </div>
+
+                <!-- Giriş butonu -->
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-lg bg-[#00702B] hover:bg-[#002107] text-white font-display text-[16px] font-bold transition-colors">
+                    <span class="material-symbols-outlined text-[20px]">login</span>
+                    Giriş Yap
+                </button>
+            }
+
+            <!-- Alt bilgi -->
+            <div class="mt-6 pt-5 border-t border-[#E3E7E4] text-center">
+                <p class="font-body text-[13px] text-[#5F6B66]">
+                    Şifrenizi mi unuttunuz? Sistem yöneticinizle iletişime geçin.
+                </p>
+                <a href="mailto:info@defnehali.com.tr" class="inline-flex items-center gap-1 mt-2 font-display text-[13px] font-bold text-[#00702B] hover:underline">
+                    <span class="material-symbols-outlined text-[16px]">mail</span>
+                    info@defnehali.com.tr
+                </a>
+            </div>
+        </div>
+
+        <!-- Alt marka -->
+        <p class="text-center font-body text-[12px] text-[#5F6B66] mt-6">
+            © 2026 Defne Halı • Tüm hakları saklıdır.
+        </p>
+    </div>
+
+    <script>
+        function toggleSifre() {
+            var input = document.getElementById('Password');
+            var ikon = document.getElementById('sifre-ikon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                ikon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                ikon.textContent = 'visibility';
+            }
+        }
+    </script>
+</body>
+</html>
